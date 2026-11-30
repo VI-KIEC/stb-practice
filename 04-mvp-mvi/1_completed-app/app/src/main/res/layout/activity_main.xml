@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <CheckBox
+        android:id="@+id/failCheck"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="取得を失敗させる" />
+
+    <Button
+        android:id="@+id/mvpButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="MVP版の番組一覧" />
+
+    <Button
+        android:id="@+id/mviButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="MVI版の番組一覧" />
+</LinearLayout>

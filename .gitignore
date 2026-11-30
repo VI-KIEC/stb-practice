@@ -1,0 +1,15 @@
+# macOS / IDE
+.DS_Store
+.idea/
+*.iml
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+**/local.properties
+*.hprof
+
+# Signing credentials
+*.jks
+*.keystore

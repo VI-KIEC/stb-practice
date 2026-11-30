@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/focusText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="フォーカス: -"
+        android:textSize="20sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/keyText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="最後のキー: -"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/focusText" />
+
+    <Button
+        android:id="@+id/buttonA"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_margin="8dp"
+        android:text="A"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/pad_button_bg"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/buttonB"
+        app:layout_constraintTop_toBottomOf="@id/keyText"
+        android:nextFocusLeft="@id/buttonA"
+        android:nextFocusUp="@id/buttonA" />
+
+    <Button
+        android:id="@+id/buttonB"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_margin="8dp"
+        android:text="B"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/pad_button_bg"
+        app:layout_constraintStart_toEndOf="@id/buttonA"
+        app:layout_constraintEnd_toStartOf="@id/buttonC"
+        app:layout_constraintTop_toBottomOf="@id/keyText"
+        android:nextFocusUp="@id/buttonB" />
+
+    <Button
+        android:id="@+id/buttonC"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_margin="8dp"
+        android:text="C"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/pad_button_bg"
+        app:layout_constraintStart_toEndOf="@id/buttonB"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/keyText"
+        android:nextFocusRight="@id/buttonC"
+        android:nextFocusUp="@id/buttonC" />
+
+    <Button
+        android:id="@+id/buttonD"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_margin="8dp"
+        android:text="D"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/pad_button_bg"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/buttonE"
+        app:layout_constraintTop_toBottomOf="@id/buttonA"
+        android:nextFocusLeft="@id/buttonD" />
+
+    <Button
+        android:id="@+id/buttonE"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_margin="8dp"
+        android:text="E"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/pad_button_bg"
+        app:layout_constraintStart_toEndOf="@id/buttonD"
+        app:layout_constraintEnd_toStartOf="@id/buttonF"
+        app:layout_constraintTop_toBottomOf="@id/buttonB" />
+
+    <Button
+        android:id="@+id/buttonF"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_margin="8dp"
+        android:text="F"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/pad_button_bg"
+        app:layout_constraintStart_toEndOf="@id/buttonE"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/buttonC"
+        android:nextFocusRight="@id/buttonF" />
+
+    <Button
+        android:id="@+id/buttonG"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_margin="8dp"
+        android:text="G"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/pad_button_bg"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/buttonH"
+        app:layout_constraintTop_toBottomOf="@id/buttonD"
+        android:nextFocusLeft="@id/buttonG"
+        android:nextFocusDown="@id/buttonG" />
+
+    <Button
+        android:id="@+id/buttonH"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_margin="8dp"
+        android:text="H"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/pad_button_bg"
+        app:layout_constraintStart_toEndOf="@id/buttonG"
+        app:layout_constraintEnd_toStartOf="@id/buttonI"
+        app:layout_constraintTop_toBottomOf="@id/buttonE"
+        android:nextFocusDown="@id/buttonH" />
+
+    <Button
+        android:id="@+id/buttonI"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_margin="8dp"
+        android:text="I"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/pad_button_bg"
+        app:layout_constraintStart_toEndOf="@id/buttonH"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/buttonF"
+        android:nextFocusRight="@id/buttonI"
+        android:nextFocusDown="@id/buttonI" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
