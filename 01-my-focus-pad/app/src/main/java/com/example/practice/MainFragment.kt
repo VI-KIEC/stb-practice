@@ -1,6 +1,7 @@
 package com.example.practice
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -50,6 +51,8 @@ class MainFragment : Fragment() {
 
         for (button in buttons) {
             button.setOnFocusChangeListener { view, hasFocus ->
+                Log.d("MainFragment", "button=${button.text}, hasFocus=$hasFocus")
+
                 if (hasFocus) {
                     binding.headerView.text = "${button.text}"
                 } else {
