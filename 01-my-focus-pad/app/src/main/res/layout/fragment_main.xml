@@ -60,10 +60,8 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@id/button4"
-        android:nextFocusUp="@id/button3"
         android:nextFocusDown="@id/button1"
-        android:nextFocusLeft="@id/button4"
-        android:nextFocusRight="@id/button3"/>
+        android:nextFocusLeft="@id/button4" />
     <Button
         android:id="@+id/button4"
         android:layout_width="100dp"

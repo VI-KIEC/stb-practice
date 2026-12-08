@@ -25,6 +25,10 @@ class MainFragment : Fragment() {
             false
         )
 
+
+
+
+
         return binding.root
     }
 
@@ -32,6 +36,8 @@ class MainFragment : Fragment() {
         view: View,
         savedInstanceState: Bundle?
     ) {
+        super.onViewCreated(view, savedInstanceState)
+
         val buttons = listOf(
             binding.button1,
             binding.button2,
@@ -39,8 +45,8 @@ class MainFragment : Fragment() {
             binding.button4
         )
 
-        super.onViewCreated(view, savedInstanceState)
 
+        //宿題ー＞順番のログを調べる
 
         for (button in buttons) {
             button.setOnFocusChangeListener { view, hasFocus ->
@@ -51,6 +57,8 @@ class MainFragment : Fragment() {
                 }
 
             }
+
+
 
             button.setOnClickListener {
                 println("ボタン１がクリックされました")
