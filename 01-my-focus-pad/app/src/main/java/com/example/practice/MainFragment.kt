@@ -15,82 +15,66 @@ class MainFragment : Fragment() {
     private val binding get() = _binding!!
 
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentMainBinding.inflate(
-            inflater,
-            container,
-            false
-        )
+override fun onCreateView(
+    inflater: LayoutInflater,
+    container: ViewGroup?,
+    savedInstanceState: Bundle?
+): View {
+    _binding = FragmentMainBinding.inflate(
+        inflater,
+        container,
+        false
+    )
 
+    val buttons = listOf(
+        binding.button1,
+        binding.button2,
+        binding.button3,
+        binding.button4
+    )
 
+    for (button in buttons) {
+        button.setOnFocusChangeListener { _, hasFocus ->
+            Log.d(
+                "MainFragment",
+                "button=${button.text}, hasFocus=$hasFocus"
+            )
 
-
-
-        return binding.root
-    }
-
-    override fun onViewCreated(
-        view: View,
-        savedInstanceState: Bundle?
-    ) {
-        super.onViewCreated(view, savedInstanceState)
-
-        val buttons = listOf(
-            binding.button1,
-            binding.button2,
-            binding.button3,
-            binding.button4
-        )
-
-
-        //宿題ー＞順番のログを調べる
-
-        for (button in buttons) {
-            button.setOnFocusChangeListener { view, hasFocus ->
-                Log.d("MainFragment", "button=${button.text}, hasFocus=$hasFocus")
-
-                if (hasFocus) {
-                    binding.headerView.text = "${button.text}"
-                } else {
-                    binding.headerView.text = ""
-                }
-
-            }
-
-
-
-            button.setOnClickListener {
-                println("ボタン１がクリックされました")
-                Toast.makeText(
-                    requireContext(),
-                    "${button.text}がクリックされました",
-                    Toast.LENGTH_SHORT
-                )
-                    .show()
-            }
-
-            button.setOnKeyListener { view, keyCode, event ->
-                if (keyCode == KeyEvent.KEYCODE_ENTER &&
-                    event.action == KeyEvent.ACTION_DOWN
-                ) {
-                    Toast.makeText(
-                        requireContext(),
-                        "${button.text}がEnterされました",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    true
-                } else {
-                    false
-                }
+            if (hasFocus) {
+                binding.headerView.text = "${button.text}"
+            } else {
+                binding.headerView.text = ""
             }
         }
 
+        button.setOnClickListener {
+            println("ボタン１がクリックされました")
+            Toast.makeText(
+                requireContext(),
+                "${button.text}がクリックされました",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
 
+        button.setOnKeyListener { _, keyCode, event ->
+            if (
+                keyCode == KeyEvent.KEYCODE_ENTER &&
+                event.action == KeyEvent.ACTION_DOWN
+            ) {
+                Toast.makeText(
+                    requireContext(),
+                    "${button.text}がEnterされました",
+                    Toast.LENGTH_SHORT
+                ).show()
+                true
+            } else {
+                false
+            }
+        }
     }
+
+    return binding.root
+}
 
     override fun onDestroyView() {
         super.onDestroyView()
